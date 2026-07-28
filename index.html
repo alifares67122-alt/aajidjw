@@ -251,7 +251,7 @@
         <div class="wishes-row">
             <div class="wish-badge" onclick="changeWish(1)">🌟 العمر كله سعادة</div>
             <div class="wish-badge" onclick="changeWish(2)">🎁 أجمل أقداري</div>
-            <div class="wish-badge" onclick="changeWish(3)">❤️ سند عمري</div>
+            <div class="wish-badge" onclick="changeWish(3)">🥰 سند عمري</div>
         </div>
     </div>
 
@@ -294,6 +294,9 @@
                 const AudioContext = window.AudioContext || window.webkitAudioContext;
                 if (AudioContext) {
                     const ctx = new AudioContext();
+                    if (ctx.state === 'suspended') {
+                        ctx.resume();
+                    }
                     const notes = [
                         {n: 264, d: 0.3}, {n: 264, d: 0.3}, {n: 297, d: 0.6}, {n: 264, d: 0.6}, {n: 352, d: 0.6}, {n: 330, d: 1.2},
                         {n: 264, d: 0.3}, {n: 264, d: 0.3}, {n: 297, d: 0.6}, {n: 264, d: 0.6}, {n: 396, d: 0.6}, {n: 352, d: 1.2},
