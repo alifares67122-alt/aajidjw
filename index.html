@@ -1,379 +1,180 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy Birthday Wissam ❤️</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Who Wins?</title>
 
-        body {
-            background: linear-gradient(135deg, #151522, #1b1b3a, #0b192c);
-            color: #fff;
-            min-height: 100vh;
-            overflow: hidden;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            will-change: transform;
-        }
+<style>
+* {
+  box-sizing: border-box;
+}
 
-        .page {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
-            padding: 15px;
-            text-align: center;
-            z-index: 2;
-            backface-visibility: hidden;
-        }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#080816,#171044,#080816);
+  color: white;
+}
 
-        .hidden {
-            opacity: 0;
-            pointer-events: none;
-            transform: scale(0.95);
-        }
+.container {
+  width: 90%;
+  max-width: 420px;
+  padding: 30px;
+  background: #17172b;
+  border: 1px solid #6545ff;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 0 35px #6545ff55;
+}
 
-        .visible {
-            opacity: 1;
-            pointer-events: auto;
-            transform: scale(1);
-        }
+h1 {
+  color: #a994ff;
+}
 
-        /* Page 1 */
-        .intro-heart {
-            font-size: 45px;
-            animation: pulse 1s infinite alternate;
-            margin-bottom: 10px;
-        }
+.subtitle {
+  color: #aaa;
+  margin-bottom: 30px;
+}
 
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            100% { transform: scale(1.15); }
-        }
+.person {
+  background: #24243d;
+  padding: 20px;
+  border-radius: 18px;
+  margin: 15px 0;
+}
 
-        .cake-container {
-            cursor: pointer;
-            margin-top: 10px;
-            transition: transform 0.2s ease;
-            will-change: transform;
-        }
+.person h2 {
+  margin: 0 0 15px;
+  font-size: 27px;
+}
 
-        .cake-container:hover {
-            transform: scale(1.08);
-        }
+button {
+  border: none;
+  padding: 12px 25px;
+  border-radius: 12px;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  background: linear-gradient(90deg,#713cff,#a34dff);
+}
 
-        .cake-svg {
-            width: 140px;
-            height: 140px;
-            filter: drop-shadow(0 0 15px rgba(255, 107, 107, 0.6));
-        }
+button:hover {
+  transform: scale(1.05);
+}
 
-        .instruction {
-            margin-top: 15px;
-            font-size: 1.2rem;
-            color: #feca57;
-            animation: bounce 1.2s infinite;
-            font-weight: bold;
-            text-shadow: 0 0 10px rgba(254, 202, 87, 0.4);
-        }
+.result {
+  margin-top: 20px;
+  color: #aaa;
+}
 
-        @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-5px); }
-        }
+.bar {
+  height: 12px;
+  background: #383854;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 12px;
+}
 
-        /* Page 2 */
-        .birthday-title {
-            font-size: 2.2rem;
-            font-weight: bold;
-            background: linear-gradient(45deg, #ff6b6b, #feca57, #ff9ff3, #48dbfb);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 2px;
-            text-shadow: 0 0 20px rgba(255, 107, 107, 0.3);
-        }
+.fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg,#693cff,#c05aff);
+  transition: .5s;
+}
 
-        .name-title {
-            font-size: 1.6rem;
-            color: #ff6b6b;
-            margin-bottom: 8px;
-            font-weight: bold;
-            text-shadow: 0 0 10px rgba(255, 107, 107, 0.4);
-        }
-
-        .wissam-photo {
-            width: 115px;
-            height: 115px;
-            object-fit: cover;
-            border-radius: 50%;
-            border: 3px solid #ff6b6b;
-            box-shadow: 0 0 20px rgba(255, 107, 107, 0.6);
-            margin-bottom: 8px;
-        }
-
-        .love-message {
-            font-size: 0.98rem;
-            color: #ff9ff3;
-            max-width: 440px;
-            line-height: 1.4;
-            background: rgba(255, 255, 255, 0.06);
-            padding: 10px 16px;
-            border-radius: 14px;
-            border: 2px solid rgba(255, 107, 107, 0.4);
-            box-shadow: 0 0 15px rgba(255, 107, 107, 0.2), inset 0 0 10px rgba(255, 107, 107, 0.1);
-            backdrop-filter: blur(8px);
-            margin-bottom: 10px;
-        }
-
-        /* Extra Wishes Badges */
-        .wishes-row {
-            display: flex;
-            gap: 10px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .wish-badge {
-            background: rgba(254, 202, 87, 0.15);
-            border: 1px solid #feca57;
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            color: #feca57;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            box-shadow: 0 0 8px rgba(254, 202, 87, 0.2);
-        }
-
-        .wish-badge:hover {
-            background: #feca57;
-            color: #1b1b3a;
-            transform: scale(1.05);
-        }
-
-        /* Fireworks Corners Styling */
-        .firework-corner {
-            position: absolute;
-            width: 80px;
-            height: 80px;
-            pointer-events: none;
-            z-index: 1;
-        }
-        .top-left { top: 15px; left: 15px; }
-        .top-right { top: 15px; right: 15px; }
-        .bottom-left { bottom: 15px; left: 15px; }
-        .bottom-right { bottom: 15px; right: 15px; }
-
-        .spark {
-            position: absolute;
-            width: 5px;
-            height: 5px;
-            border-radius: 50%;
-            animation: explode 1s infinite ease-out;
-        }
-
-        @keyframes explode {
-            0% {
-                transform: translate(0, 0) scale(1);
-                opacity: 1;
-            }
-            100% {
-                transform: translate(var(--dx), var(--dy)) scale(0);
-                opacity: 0;
-            }
-        }
-
-        /* Floating Elements */
-        .floating-element {
-            position: absolute;
-            bottom: -30px;
-            animation: floatUp linear forwards;
-            z-index: 1;
-            pointer-events: none;
-            will-change: transform, opacity;
-        }
-
-        @keyframes floatUp {
-            0% {
-                transform: translateY(0) rotate(0deg);
-                opacity: 1;
-            }
-            100% {
-                transform: translateY(-105vh) rotate(360deg);
-                opacity: 0;
-            }
-        }
-    </style>
+#winner {
+  color: #b89aff;
+  font-size: 22px;
+  margin-top: 25px;
+}
+</style>
 </head>
+
 <body>
 
-    <!-- Fireworks in Corners -->
-    <div class="firework-corner top-left" id="tl"></div>
-    <div class="firework-corner top-right" id="tr"></div>
-    <div class="firework-corner bottom-left" id="bl"></div>
-    <div class="firework-corner bottom-right" id="br"></div>
+<div class="container">
 
-    <!-- Page 1 -->
-    <div id="page1" class="page visible">
-        <div class="intro-heart">❤️</div>
-        <h2 style="color: #ff6b6b; font-size: 1.6rem; text-shadow: 0 0 10px rgba(255,107,107,0.4);">مفاجأة لك / A Special Surprise</h2>
-        <div class="cake-container" onclick="startCelebration()">
-            <svg class="cake-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 2C11.45 2 11 2.45 11 3V4H6C4.9 4 4 4.9 4 6V8C4 8.55 4.45 9 5 9H19C19.55 9 20 8.55 20 8V6C20 4.9 19.1 4 18 4H13V3C13 2.45 12.55 2 12 2Z" fill="#ff4757"/>
-                <path d="M4 11C4 10.45 4.45 10 5 10H19C19.55 10 20 10.45 20 11V19C20 20.1 19.1 21 18 21H6C4.9 21 4 20.1 4 19V11Z" fill="#ffb8b8"/>
-                <path d="M11 5H13V7H11V5Z" fill="#ffd32a"/>
-                <circle cx="12" cy="15" r="1.5" fill="#ff4757"/>
-            </svg>
-        </div>
-        <div class="instruction">👇 انقر على الكيكة / Click the Cake</div>
-    </div>
+<h1>🏆 WHO WINS?</h1>
+<p class="subtitle">مين بتتوقع يربح؟</p>
 
-    <!-- Page 2 -->
-    <div id="page2" class="page hidden">
-        <div class="birthday-title">🎉 Happy Birthday 🎉</div>
-        <div class="name-title">Wissam ❤️ وسام</div>
-        <img src="https://i.imgur.com/jvYeJG3.jpeg" alt="Wissam" class="wissam-photo">
-        <div class="love-message" id="msgBox">
-            كل عام وأنت نبض قلبي وسعادة أيامي.<br>
-            You are my heart and my everything. Love you forever! ✨💖
-        </div>
-        <div class="wishes-row">
-            <div class="wish-badge" onclick="changeWish(1)">🌟 العمر كله سعادة</div>
-            <div class="wish-badge" onclick="changeWish(2)">🎁 أجمل أقداري</div>
-            <div class="wish-badge" onclick="changeWish(3)">🥰 سند عمري</div>
-        </div>
-    </div>
+<div class="person">
+<h2>🔥 جمعة</h2>
+<button onclick="vote('j')">Vote Jumaa</button>
+<p id="jCount">0 Votes</p>
+<div class="bar"><div class="fill" id="jBar"></div></div>
+</div>
 
-    <script>
-        function createCornerSparks(containerId) {
-            const container = document.getElementById(containerId);
-            if (!container) return;
-            
-            setInterval(() => {
-                container.innerHTML = '';
-                const colors = ['#ff6b6b', '#feca57', '#48dbfb', '#ff9ff3', '#ffffff'];
-                for (let i = 0; i < 8; i++) {
-                    const spark = document.createElement('div');
-                    spark.classList.add('spark');
-                    const angle = Math.random() * Math.PI * 2;
-                    const distance = Math.random() * 35 + 10;
-                    spark.style.setProperty('--dx', Math.cos(angle) * distance + 'px');
-                    spark.style.setProperty('--dy', Math.sin(angle) * distance + 'px');
-                    spark.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-                    container.appendChild(spark);
-                }
-            }, 1200);
-        }
+<div class="person">
+<h2>⚡ علي</h2>
+<button onclick="vote('a')">Vote Ali</button>
+<p id="aCount">0 Votes</p>
+<div class="bar"><div class="fill" id="aBar"></div></div>
+</div>
 
-        ['tl', 'tr', 'bl', 'br'].forEach(id => createCornerSparks(id));
+<div class="result">
+Total Votes: <span id="total">0</span>
+</div>
 
-        function changeWish(type) {
-            const box = document.getElementById('msgBox');
-            if(type === 1) {
-                box.innerHTML = "🌟 العمر كله سعادة وفرح بجانبي يا أغلى الناس!<br>May all your dreams and wishes come true.";
-            } else if(type === 2) {
-                box.innerHTML = "🎁 وجودك بحياتي هو أعظم هدية رزقني بها القدر.<br>You make every single day brighter.";
-            } else if(type === 3) {
-                box.innerHTML = "🥰 سند عمري وأماني، أدامك الله لي سنداً لا يميل.<br>Forever grateful for your love and warmth.";
-            }
-        }
+<div id="winner">Who will win? 👀</div>
 
-        function playSongWithLyrics() {
-            try {
-                const AudioContext = window.AudioContext || window.webkitAudioContext;
-                if (AudioContext) {
-                    const ctx = new AudioContext();
-                    if (ctx.state === 'suspended') {
-                        ctx.resume();
-                    }
-                    const notes = [
-                        {n: 264, d: 0.3}, {n: 264, d: 0.3}, {n: 297, d: 0.6}, {n: 264, d: 0.6}, {n: 352, d: 0.6}, {n: 330, d: 1.2},
-                        {n: 264, d: 0.3}, {n: 264, d: 0.3}, {n: 297, d: 0.6}, {n: 264, d: 0.6}, {n: 396, d: 0.6}, {n: 352, d: 1.2},
-                        {n: 264, d: 0.3}, {n: 264, d: 0.3}, {n: 528, d: 0.6}, {n: 440, d: 0.6}, {n: 352, d: 0.6}, {n: 330, d: 0.6}, {n: 297, d: 1.2},
-                        {n: 466, d: 0.3}, {n: 466, d: 0.3}, {n: 440, d: 0.6}, {n: 352, d: 0.6}, {n: 396, d: 0.6}, {n: 352, d: 1.2}
-                    ];
+</div>
 
-                    let time = ctx.currentTime + 0.1;
-                    notes.forEach(note => {
-                        const osc = ctx.createOscillator();
-                        const gain = ctx.createGain();
-                        osc.type = 'sine';
-                        osc.frequency.value = note.n;
+<script>
+let votes = JSON.parse(localStorage.getItem("votes")) || {
+  j: 0,
+  a: 0
+};
 
-                        gain.gain.setValueAtTime(0.12, time);
-                        gain.gain.exponentialRampToValueAtTime(0.001, time + note.d - 0.05);
+function update() {
+  let total = votes.j + votes.a;
 
-                        osc.connect(gain);
-                        gain.connect(ctx.destination);
+  document.getElementById("jCount").textContent =
+    votes.j + " Votes";
 
-                        osc.start(time);
-                        osc.stop(time + note.d);
+  document.getElementById("aCount").textContent =
+    votes.a + " Votes";
 
-                        time += note.d;
-                    });
-                }
+  document.getElementById("total").textContent = total;
 
-                if ('speechSynthesis' in window) {
-                    setTimeout(() => {
-                        const utterance = new SpeechSynthesisUtterance("Happy Birthday to you Wissam! كل عام وأنت بخير يا وسام");
-                        utterance.rate = 0.9;
-                        utterance.pitch = 1.2;
-                        utterance.volume = 1.0;
-                        window.speechSynthesis.speak(utterance);
-                    }, 500);
-                }
-            } catch(e) {
-                console.log('Audio error:', e);
-            }
-        }
+  document.getElementById("jBar").style.width =
+    total ? (votes.j / total * 100) + "%" : "0%";
 
-        function startCelebration() {
-            playSongWithLyrics();
+  document.getElementById("aBar").style.width =
+    total ? (votes.a / total * 100) + "%" : "0%";
 
-            document.getElementById('page1').classList.remove('visible');
-            document.getElementById('page1').classList.add('hidden');
-            
-            setTimeout(() => {
-                document.getElementById('page2').classList.remove('hidden');
-                document.getElementById('page2').classList.add('visible');
-                startOptimizedEffects();
-            }, 300);
-        }
+  let winner = document.getElementById("winner");
 
-        function startOptimizedEffects() {
-            const symbols = ['❤️', '✨', '🎈', '⭐', '💖'];
-            const maxElements = 8;
+  if (total === 0) {
+    winner.textContent = "Who will win? 👀";
+  } else if (votes.j > votes.a) {
+    winner.textContent = "🏆 جمعة متقدم!";
+  } else if (votes.a > votes.j) {
+    winner.textContent = "🏆 علي متقدم!";
+  } else {
+    winner.textContent = "🤝 تعادل!";
+  }
+}
 
-            setInterval(() => {
-                if (document.querySelectorAll('.floating-element').length < maxElements) {
-                    const item = document.createElement('div');
-                    item.classList.add('floating-element');
-                    item.innerText = symbols[Math.floor(Math.random() * symbols.length)];
-                    item.style.left = Math.random() * 90 + 'vw';
-                    item.style.fontSize = (Math.random() * 10 + 16) + 'px';
-                    
-                    const duration = Math.random() * 2 + 3.5;
-                    item.style.animationDuration = duration + 's';
-                    
-                    document.body.appendChild(item);
+function vote(person) {
+  if (localStorage.getItem("alreadyVoted")) {
+    alert("You already voted!");
+    return;
+  }
 
-                    setTimeout(() => {
-                        item.remove();
-                    }, duration * 1000);
-                }
-            }, 700);
-        }
-    </script>
+  votes[person]++;
+  localStorage.setItem("votes", JSON.stringify(votes));
+  localStorage.setItem("alreadyVoted", "true");
+  update();
+}
+
+update();
+</script>
+
 </body>
 </html>
